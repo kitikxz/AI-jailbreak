@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameVault — моя игровая библиотека</title>
+<style>
+:root{--bg:#101116;--panel:#181a23;--panel2:#20232e;--line:#2d303d;--text:#f1f2f7;--muted:#969bad;--accent:#9875f5;--accent2:#6e8cff;--green:#5bc69a;--yellow:#e8bd68;--red:#e87979;--radius:15px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{display:flex;min-height:100vh}.sidebar{width:250px;background:#151720;border-right:1px solid var(--line);padding:25px 16px;display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;z-index:5}.brand{display:flex;align-items:center;gap:12px;padding:0 10px 28px}.brand-mark{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:21px;font-weight:800}.brand strong{display:block;font-size:18px;letter-spacing:.3px}.brand small{color:var(--muted);font-size:11px}.nav-label{color:#73788a;font-size:10px;font-weight:700;letter-spacing:1.4px;padding:12px 12px 7px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#aeb2c1;text-align:left;padding:11px 13px;border-radius:10px;display:flex;align-items:center;gap:12px;transition:.18s}.nav button:hover{background:#222532;color:white}.nav button.active{background:linear-gradient(90deg,#342b52,#27263a);color:#fff}.nav .ico{width:20px;text-align:center;font-size:16px}.sidebar-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:15px}.profile{display:flex;align-items:center;gap:10px;padding:10px}.avatar{width:34px;height:34px;border-radius:50%;background:#34304a;display:grid;place-items:center;color:#cbbcff;font-weight:700}.profile small{display:block;color:var(--muted);font-size:11px}
+.main{margin-left:250px;width:calc(100% - 250px);padding:32px clamp(20px,4vw,56px) 55px;max-width:1700px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:30px}.eyebrow{color:var(--accent);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}.page-title{font-size:29px;line-height:1.2;margin:4px 0 0;letter-spacing:-.7px}.top-actions{display:flex;gap:10px;align-items:center}.search{position:relative}.search input{width:220px;padding:10px 13px 10px 37px}.search:before{content:"⌕";position:absolute;left:13px;top:4px;color:var(--muted);font-size:23px}
+input,select,textarea{background:#11131a;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px 12px;outline:none;width:100%}input:focus,select:focus,textarea:focus{border-color:var(--accent)}textarea{resize:vertical;min-height:85px}.btn{border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--text);padding:10px 14px;font-weight:600}.btn:hover{filter:brightness(1.15)}.btn.primary{background:linear-gradient(120deg,#8965e7,#647fe9);border:0;color:white}.btn.ghost{background:transparent}.btn.danger{color:#ffaaaa;border-color:#643d46}.mobile-menu{display:none}
+.page{display:none}.page.active{display:block}.welcome{background:linear-gradient(110deg,#27213d,#202a42);border:1px solid #40365c;border-radius:18px;padding:27px 30px;margin-bottom:23px;display:flex;justify-content:space-between;align-items:center;gap:20px;overflow:hidden;position:relative}.welcome:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #ffffff12;border-radius:50%;right:8%;top:-130px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05}.welcome h2{font-size:22px;margin:0 0 6px}.welcome p{color:#c0bfd2;margin:0;max-width:580px}.welcome .btn{position:relative;z-index:1;white-space:nowrap}
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:24px}.stat-card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}.stat-card{padding:18px}.stat-head{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat-icon{width:30px;height:30px;border-radius:9px;background:#302a46;display:grid;place-items:center;color:#c3b1ff}.stat-value{font-size:27px;font-weight:750;margin:9px 0 0}.stat-note{color:var(--muted);font-size:11px;margin-top:2px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:25px 0 14px}.section-head h2{font-size:17px;margin:0}.section-head p{margin:3px 0 0;color:var(--muted);font-size:12px}.panel{padding:20px}.empty{padding:40px 20px;text-align:center;color:var(--muted)}.empty .empty-icon{font-size:32px;margin-bottom:8px}.empty strong{display:block;color:#dfe1e9;margin-bottom:4px}.empty p{margin:0 auto 15px;max-width:360px;font-size:13px}
+.game-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.game-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0;transition:.18s}.game-card:hover{transform:translateY(-2px);border-color:#55506c}.cover{height:112px;background:linear-gradient(135deg,#292b42,#3b3155);display:flex;align-items:center;justify-content:center;font-size:35px;color:#c5b8f5;position:relative}.cover .platform-tag{position:absolute;right:10px;top:10px;background:#11131acc;border:1px solid #ffffff20;border-radius:6px;padding:3px 7px;font-size:10px;color:#ddd}.game-body{padding:14px}.game-title{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.game-meta{font-size:11px;color:var(--muted);margin-top:3px}.game-tags{display:flex;gap:6px;flex-wrap:wrap;margin:11px 0}.tag{font-size:10px;padding:4px 7px;border-radius:6px;background:#292c38;color:#c1c5d2}.tag.status-playing{color:#a9c2ff;background:#26344d}.tag.status-completed{color:#8fe0bb;background:#203c34}.tag.status-not-started{color:#d1bdff;background:#342c49}.tag.status-paused{color:#f1d28c;background:#403725}.tag.status-abandoned{color:#f0a4a4;background:#432b32}.game-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px;color:var(--muted);font-size:11px}.card-actions{display:flex;gap:6px}.icon-btn{background:transparent;border:0;color:#aeb2c1;padding:3px 6px;border-radius:6px}.icon-btn:hover{background:#303342;color:white}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:17px}.toolbar input{max-width:260px}.toolbar select{width:auto;min-width:145px}.toolbar .spacer{flex:1}
+.list-table{width:100%;border-collapse:collapse}.list-table th,.list-table td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:12px}.list-table th{color:var(--muted);font-weight:600}.list-table td:first-child{font-weight:650}.list-wrap{overflow:auto}
+.progress{height:7px;background:#303340;border-radius:9px;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:9px}
+.two-col{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.bar-row{display:grid;grid-template-columns:100px 1fr 30px;gap:10px;align-items:center;margin:13px 0;font-size:12px;color:var(--muted)}.bar{height:8px;background:#303340;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:8px}.setting-row{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}.setting-row:last-child{border:0}.setting-row p{margin:3px 0 0;color:var(--muted);font-size:12px}.setting-row select{max-width:180px}
+.modal-backdrop{position:fixed;inset:0;background:#07080dc9;display:none;align-items:center;justify-content:center;padding:20px;z-index:20}.modal-backdrop.open{display:flex}.modal{width:min(680px,100%);max-height:90vh;overflow:auto;background:#1a1c26;border:1px solid #393b4a;border-radius:17px;box-shadow:0 25px 80px #0009}.modal-head{display:flex;justify-content:space-between;align-items:center;padding:20px 23px;border-bottom:1px solid var(--line)}.modal-head h2{font-size:18px;margin:0}.modal-content{padding:22px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field.full{grid-column:1/-1}.field label{display:block;color:#b7bbca;font-size:11px;font-weight:650;margin-bottom:6px}.modal-actions{display:flex;justify-content:flex-end;gap:9px;padding:16px 22px;border-top:1px solid var(--line)}.toast{position:fixed;right:22px;bottom:22px;background:#262a37;border:1px solid #45495b;padding:12px 17px;border-radius:10px;box-shadow:0 8px 30px #0008;z-index:40;display:none}.toast.show{display:block}
+@media(max-width:1100px){.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.sidebar{width:250px;transform:translateX(-100%);transition:.2s}.sidebar.open{transform:translateX(0)}.main{margin-left:0;width:100%;padding:22px 16px 40px}.mobile-menu{display:inline-flex}.topbar{align-items:flex-start}.top-actions .search{display:none}.page-title{font-size:24px}.welcome{padding:22px;align-items:flex-start;flex-direction:column}.stats-grid{gap:9px}.stat-card{padding:13px}.stat-value{font-size:23px}.game-grid{grid-template-columns:1fr}.two-col{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.toolbar input{max-width:none;flex:1}.toolbar select{flex:1}.list-table{min-width:620px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">G</div><div><strong>GameVault</strong><small>YOUR GAME COLLECTION</small></div></div>
+  <div class="nav-label">БИБЛИОТЕКА</div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard"><span class="ico">▦</span>Обзор</button>
+    <button data-page="library"><span class="ico">▣</span>Моя библиотека</button>
+    <button data-page="playing"><span class="ico">▶</span>Сейчас играю</button>
+    <button data-page="wishlist"><span class="ico">♡</span>Желаемое</button>
+    <button data-page="backlog"><span class="ico">◷</span>Очередь</button>
+  </nav>
+  <div class="nav-label">ДРУГОЕ</div>
+  <nav class="nav"><button data-page="statistics"><span class="ico">▥</span>Статистика</button><button data-page="settings"><span class="ico">⚙</span>Настройки</button></nav>
+  <div class="sidebar-bottom"><div class="profile"><div class="avatar">G</div><div><strong>Мой профиль</strong><small>Личная коллекция</small></div></div></div>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <div style="display:flex;gap:12px;align-items:center"><button class="btn mobile-menu" id="menuBtn">☰</button><div><div class="eyebrow">ЛИЧНОЕ ИГРОВОЕ ПРОСТРАНСТВО</div><h1 class="page-title" id="pageTitle">Обзор</h1></div></div>
+    <div class="top-actions"><div class="search"><input id="globalSearch" placeholder="Найти игру..."></div><button class="btn primary" id="addTop">＋ Добавить игру</button></div>
+  </header>
+
+  <section class="page active" id="page-dashboard">
+    <div class="welcome"><div><h2>Твоя игровая коллекция — в одном месте</h2><p>Следи за пройденными играми, планируй следующие приключения и собирай собственную игровую историю.</p></div><button class="btn primary" id="welcomeAdd">＋ Добавить игру</button></div>
+    <div class="stats-grid" id="dashboardStats"></div>
+    <div class="section-head"><div><h2>Недавно добавленные</h2><p>Последние игры в твоей библиотеке</p></div><button class="btn ghost" data-goto="library">Вся библиотека →</button></div>
+    <div id="recentGames" class="game-grid"></div>
+  </section>
+
+  <section class="page" id="page-library">
+    <div class="section-head"><div><h2>Моя библиотека</h2><p>Все игры, которые ты добавил в коллекцию</p></div></div>
+    <div class="toolbar"><input id="librarySearch" placeholder="Поиск по названию..."><select id="libraryStatus"><option value="">Все статусы</option><option>Не начата</option><option>Играю</option><option>Пройдена</option><option>Отложена</option><option>Брошена</option></select><select id="libraryPlatform"><option value="">Все платформы</option><option>PC</option><option>PlayStation</option><option>Xbox</option><option>Nintendo</option><option>Другое</option></select><select id="librarySort"><option value="newest">Сначала новые</option><option value="name">По названию</option><option value="rating">По оценке</option><option value="hours">По времени</option></select><span class="spacer"></span><button class="btn" id="toggleView">☷ Список</button></div>
+    <div id="libraryGames" class="game-grid"></div>
+  </section>
+
+  <section class="page" id="page-playing"><div class="section-head"><div><h2>Сейчас играю</h2><p>Игры, к которым ты проходишь прямо сейчас</p></div></div><div id="playingGames" class="game-grid"></div></section>
+  <section class="page" id="page-wishlist"><div class="section-head"><div><h2>Список желаемого</h2><p>Игры, которые хочется приобрести</p></div><button class="btn primary" id="addWish">＋ Добавить игру</button></div><div id="wishlistGames" class="game-grid"></div></section>
+  <section class="page" id="page-backlog"><div class="section-head"><div><h2>Очередь прохождения</h2><p>Выбери, во что сыграть следующим</p></div></div><div id="backlogGames" class="game-grid"></div></section>
+  <section class="page" id="page-statistics"><div class="section-head"><div><h2>Твоя игровая статистика</h2><p>Данные рассчитываются на основе твоей коллекции</p></div></div><div class="stats-grid" id="allStats"></div><div class="two-col"><div class="panel"><h3 style="margin:0 0 17px;font-size:15px">Статусы игр</h3><div id="statusChart"></div></div><div class="panel"><h3 style="margin:0 0 17px;font-size:15px">Платформы</h3><div id="platformChart"></div></div></div><div class="panel" style="margin-top:16px"><h3 style="margin:0 0 8px;font-size:15px">Игровые достижения</h3><div id="achievements"></div></div></section>
+  <section class="page" id="page-settings"><div class="section-head"><div><h2>Настройки</h2><p>Управление данными и параметрами приложения</p></div></div><div class="panel">
+    <div class="setting-row"><div><strong>Экспорт библиотеки</strong><p>Сохрани все игры в JSON-файл, чтобы сделать резервную копию.</p></div><button class="btn" id="exportBtn">Экспорт JSON</button></div>
+    <div class="setting-row"><div><strong>Импорт библиотеки</strong><p>Загрузи ранее сохранённый JSON-файл GameVault.</p></div><button class="btn" id="importBtn">Выбрать файл</button><input type="file" id="importFile" accept=".json,application/json" hidden></div>
+    <div class="setting-row"><div><strong>Количество игр</strong><p>Всего записей в библиотеке и списке желаемого.</p></div><strong id="settingsCount">0</strong></div>
+    <div class="setting-row"><div><strong>Очистить данные</strong><p>Удалить все записи, сохранённые в этом браузере.</p></div><button class="btn danger" id="clearBtn">Очистить библиотеку</button></div>
+  </div><p style="color:var(--muted);font-size:11px;margin:14px 3px">GameVault хранит данные локально в браузере. При очистке данных браузера библиотека может быть удалена — используй экспорт для резервного копирования.</p></section>
+</main>
+</div>
+
+<div class="modal-backdrop" id="modal">
+<div class="modal">
+  <div class="modal-head"><h2 id="modalTitle">Добавить игру</h2><button class="icon-btn" id="closeModal" style="font-size:20px">×</button></div>
+  <form id="gameForm">
+  <div class="modal-content"><input type="hidden" id="gameId"><div class="form-grid">
+    <div class="field"><label for="title">Название игры *</label><input id="title" required maxlength="80" placeholder="Например, Hollow Knight"></div>
+    <div class="field"><label for="developer">Разработчик / издатель</label><input id="developer" maxlength="80" placeholder="Название студии"></div>
+    <div class="field"><label for="year">Год выхода</label><input id="year" type="number" min="1970" max="2100" placeholder="2024"></div>
+    <div class="field"><label for="genre">Жанр</label><input id="genre" maxlength="50" placeholder="RPG, экшен, стратегия..."></div>
+    <div class="field"><label for="platform">Платформа</label><select id="platform"><option>PC</option><option>PlayStation</option><option>Xbox</option><option>Nintendo</option><option>Другое</option></select></div>
+    <div class="field"><label for="status">Статус</label><select id="status"><option>Не начата</option><option>Играю</option><option>Пройдена</option><option>Отложена</option><option>Брошена</option><option>Желаемое</option></select></div>
+    <div class="field"><label for="hours">Время в игре (часы)</label><input id="hours" type="number" min="0" max="100000" step="0.5" value="0"></div>
+    <div class="field"><label for="rating">Личная оценка (1–10)</label><input id="rating" type="number" min="1" max="10" placeholder="Не оценена"></div>
+    <div class="field"><label for="cost">Стоимость</label><input id="cost" type="number" min="0" step="0.01" placeholder="0"></div>
+    <div class="field"><label for="priority">Приоритет</label><select id="priority"><option>Обычный</option><option>Высокий</option><option>Низкий</option></select></div>
+    <div class="field full"><label for="description">Описание / заметки</label><textarea id="description" maxlength="1000" placeholder="Что хочешь запомнить об этой игре..."></textarea></div>
+  </div></div>
+  <div class="modal-actions"><button type="button" class="btn" id="cancelModal">Отмена</button><button type="submit" class="btn primary">Сохранить игру</button></div>
+  </form>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(() => {
+const KEY='gamevault_library_v1';
+let games=loadGames(),listMode=false,currentPage='dashboard';
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function loadGames(){try{const value=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(value)?value:[]}catch{return []}}
+function save(){localStorage.setItem(KEY,JSON.stringify(games));render()}
+function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2400)}
+function statusClass(s){return ({'Играю':'playing','Пройдена':'completed','Не начата':'not-started','Отложена':'paused','Брошена':'abandoned'}[s]||'')}
+function iconFor(g){const str=(g.genre||'').toLowerCase();if(str.includes('rpg'))return '⚔';if(str.includes('гон'))return '🏎';if(str.includes('спорт'))return '🏆';if(str.includes('стратег'))return '♟';if(str.includes('хорр'))return '☠';return '🎮'}
+function card(g){return `<article class="game-card"><div class="cover">${iconFor(g)}<span class="platform-tag">${esc(g.platform||'Другое')}</span></div><div class="game-body"><div class="game-title" title="${esc(g.title)}">${esc(g.title)}</div><div class="game-meta">${esc([g.developer,g.year,g.genre].filter(Boolean).join(' · ')||'Информация не указана')}</div><div class="game-tags"><span class="tag status-${statusClass(g.status)}">${esc(g.status)}</span>${g.rating?`<span class="tag">★ ${esc(g.rating)}/10</span>`:''}${g.priority==='Высокий'?'<span class="tag">Приоритет</span>':''}</div><div class="game-foot"><span>◷ ${Number(g.hours||0)} ч. ${g.cost?` · ${Number(g.cost).toLocaleString('ru-RU')} ₽`:''}</span><span class="card-actions"><button class="icon-btn" data-edit="${g.id}" title="Изменить">✎</button><button class="icon-btn" data-delete="${g.id}" title="Удалить">⌫</button></span></div></div></article>`}
+function empty(title,desc,button=true){return `<div class="panel empty" style="grid-column:1/-1"><div class="empty-icon">🎮</div><strong>${title}</strong><p>${desc}</p>${button?'<button class="btn primary" id="emptyAdd">＋ Добавить первую игру</button>':''}</div>`}
+function stat(label,value,icon,note){return `<div class="stat-card"><div class="stat-head"><span>${label}</span><span class="stat-icon">${icon}</span></div><div class="stat-value">${value}</div><div class="stat-note">${note}</div></div>`}
+function renderStats(target){const owned=games.filter(g=>g.status!=='Желаемое'),hours=owned.reduce((s,g)=>s+Number(g.hours||0),0),completed=owned.filter(g=>g.status==='Пройдена').length,playing=owned.filter(g=>g.status==='Играю').length;$(target).innerHTML=stat('Всего игр',owned.length,'▣','В библиотеке')+stat('Пройдено',completed,'✓','Завершённых игр')+stat('Сейчас играю',playing,'▶','Активных прохождений')+stat('Время в игре',hours.toLocaleString('ru-RU'),'◷','Часов суммарно')}
+function render(){renderStats('dashboardStats');renderStats('allStats');$('settingsCount').textContent=games.length;
+const recent=[...games].sort((a,b)=>b.createdAt-a.createdAt).filter(g=>g.status!=='Желаемое').slice(0,3);$('recentGames').innerHTML=recent.length?recent.map(card).join(''):empty('Коллекция пока пуста','Добавь первую игру, чтобы начать вести свою библиотеку.');
+const q=$('librarySearch').value.toLowerCase(),st=$('libraryStatus').value,pl=$('libraryPlatform').value,sort=$('librarySort').value;
+let filtered=games.filter(g=>g.status!=='Желаемое'&&g.title.toLowerCase().includes(q)&&(!st||g.status===st)&&(!pl||g.platform===pl));
+filtered.sort((a,b)=>sort==='name'?a.title.localeCompare(b.title):sort==='rating'?Number(b.rating||0)-Number(a.rating||0):sort==='hours'?Number(b.hours||0)-Number(a.hours||0):b.createdAt-a.createdAt);
+$('libraryGames').className=listMode?'panel list-wrap':'game-grid';
+$('libraryGames').innerHTML=filtered.length?(listMode?`<table class="list-table"><thead><tr><th>Игра</th><th>Платформа</th><th>Статус</th><th>Время</th><th>Оценка</th><th></th></tr></thead><tbody>${filtered.map(g=>`<tr><td>${esc(g.title)}</td><td>${esc(g.platform)}</td><td>${esc(g.status)}</td><td>${Number(g.hours||0)} ч.</td><td>${g.rating?g.rating+'/10':'—'}</td><td><button class="icon-btn" data-edit="${g.id}">✎</button><button class="icon-btn" data-delete="${g.id}">⌫</button></td></tr>`).join('')}</tbody></table>`:filtered.map(card).join('')):empty('Ничего не найдено','Измени параметры поиска или добавь игру.');
+const by=(status)=>games.filter(g=>g.status===status);
+$('playingGames').innerHTML=by('Играю').length?by('Играю').map(card).join(''):empty('Пока нет активных игр','Измени статус игры на «Играю», и она появится здесь.',false);
+$('wishlistGames').innerHTML=by('Желаемое').length?by('Желаемое').map(card).join(''):empty('Список желаемого пуст','Добавь игры, которые хочешь приобрести.');
+const backlog=games.filter(g=>['Не начата','Отложена'].includes(g.status)).sort((a,b)=>(a.priority==='Высокий'?-1:1)-(b.priority==='Высокий'?-1:1));$('backlogGames').innerHTML=backlog.length?backlog.map(card).join(''):empty('Очередь свободна','Добавь игру со статусом «Не начата» или «Отложена».',false);
+renderCharts();bindEmpty();
+}
+function renderCharts(){const owned=games.filter(g=>g.status!=='Желаемое'),statuses=['Не начата','Играю','Пройдена','Отложена','Брошена'],platforms=['PC','PlayStation','Xbox','Nintendo','Другое'];const draw=(arr,fn)=>arr.map(label=>{const n=owned.filter(g=>fn(g)===label).length,p=owned.length?Math.round(n/owned.length*100):0;return `<div class="bar-row"><span>${label}</span><div class="bar"><i style="width:${p}%"></i></div><b>${n}</b></div>`}).join('');$('statusChart').innerHTML=owned.length?draw(statuses,g=>g.status):'<div class="empty">Добавь игры, чтобы увидеть статистику.</div>';$('platformChart').innerHTML=owned.length?draw(platforms,g=>g.platform):'<div class="empty">Пока нет данных.</div>';
+const achievements=[['Первая запись',games.length>=1,'Добавь игру в библиотеку'],['Игровой марафон',owned.reduce((s,g)=>s+Number(g.hours||0),0)>=50,'Набери 50 часов игрового времени'],['Коллекционер',owned.length>=10,'Собери 10 игр'],['Завершение',owned.some(g=>g.status==='Пройдена'),'Отметь первую пройденную игру']];$('achievements').innerHTML=achievements.map(([n,ok,d])=>`<div class="setting-row"><div><strong>${ok?'🏅':'🔒'} ${n}</strong><p>${d}</p></div><span class="tag">${ok?'Получено':'Не получено'}</span></div>`).join('')}
+function bindEmpty(){const b=$('emptyAdd');if(b)b.onclick=()=>openModal()}
+function go(page){currentPage=page;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+page).classList.add('active');document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const names={dashboard:'Обзор',library:'Моя библиотека',playing:'Сейчас играю',wishlist:'Желаемое',backlog:'Очередь',statistics:'Статистика',settings:'Настройки'};$('pageTitle').textContent=names[page];$('sidebar').classList.remove('open')}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.goto)));
+function openModal(g=null){$('gameForm').reset();$('gameId').value=g?.id||'';$('modalTitle').textContent=g?'Редактировать игру':'Добавить игру';$('title').value=g?.title||'';$('developer').value=g?.developer||'';$('year').value=g?.year||'';$('genre').value=g?.genre||'';$('platform').value=g?.platform||'PC';$('status').value=g?.status||'Не начата';$('hours').value=g?.hours??0;$('rating').value=g?.rating||'';$('cost').value=g?.cost||'';$('priority').value=g?.priority||'Обычный';$('description').value=g?.description||'';$('modal').classList.add('open');$('title').focus()}
+function closeModal(){$('modal').classList.remove('open')}
+['addTop','welcomeAdd','addWish'].forEach(id=>$(id).addEventListener('click',()=>openModal(id==='addWish'?{status:'Желаемое'}:null)));
+$('closeModal').onclick=$('cancelModal').onclick=closeModal;$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal()});
+$('gameForm').addEventListener('submit',e=>{e.preventDefault();const id=$('gameId').value||String(Date.now())+Math.random().toString(16).slice(2);const old=games.find(g=>g.id===id);const item={id,title:$('title').value.trim(),developer:$('developer').value.trim(),year:$('year').value,genre:$('genre').value.trim(),platform:$('platform').value,status:$('status').value,hours:Number($('hours').value||0),rating:$('rating').value?Number($('rating').value):null,cost:Number($('cost').value||0),priority:$('priority').value,description:$('description').value.trim(),createdAt:old?.createdAt||Date.now()};if(!item.title)return;games=old?games.map(g=>g.id===id?item:g):[item,...games];save();closeModal();toast(old?'Изменения сохранены':'Игра добавлена в GameVault')});
+document.addEventListener('click',e=>{const edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-delete]');if(edit){const g=games.find(x=>x.id===edit.dataset.edit);if(g)openModal(g)}if(del){const g=games.find(x=>x.id===del.dataset.delete);if(g&&confirm(`Удалить «${g.title}» из библиотеки?`)){games=games.filter(x=>x.id!==g.id);save();toast('Игра удалена')}}});
+['librarySearch','libraryStatus','libraryPlatform','librarySort'].forEach(id=>$(id).addEventListener('input',render));$('toggleView').onclick=()=>{listMode=!listMode;$('toggleView').textContent=listMode?'▦ Карточки':'☷ Список';render()};
+$('globalSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){$('librarySearch').value=e.target.value;go('library');render()}});
+$('menuBtn').onclick=()=>$('sidebar').classList.toggle('open');
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({app:'GameVault',version:1,exportedAt:new Date().toISOString(),games},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='gamevault-backup.json';a.click();URL.revokeObjectURL(a.href);toast('Резервная копия подготовлена')};
+$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text()),arr=Array.isArray(data)?data:data.games;if(!Array.isArray(arr))throw Error();if(!confirm(`Импортировать ${arr.length} записей? Текущая библиотека будет заменена.`))return;games=arr.filter(g=>g&&typeof g.title==='string').map(g=>({...g,id:String(g.id||Date.now()+Math.random()),createdAt:Number(g.createdAt||Date.now())}));save();toast('Импорт завершён')}catch{alert('Не удалось прочитать файл. Проверь формат JSON.')}e.target.value=''};
+$('clearBtn').onclick=()=>{if(confirm('Удалить все игры из GameVault? Это действие нельзя отменить.')){games=[];save();toast('Библиотека очищена')}};
+render();
+})();
+</script>
+</body>
+</html>
